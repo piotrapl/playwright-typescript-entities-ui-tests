@@ -1,6 +1,6 @@
 # Testy UI Playwright + TypeScript — wyszukiwanie podmiotu gospodarczego po numerze REGON/NIP/KRS
 
-## Krótki opis projektu (PL)
+## Krótki opis projektu
 
 Projekt prezentuje automatyczne testy UI wykonane w frameworku Playwright z użyciem TypeScript.  
 Testy weryfikują wyszukiwanie podmiotów gospodarczych w publicznej wyszukiwarce REGON.  
@@ -39,7 +39,7 @@ Publiczna wyszukiwarka REGON:
 
 - Testy UI end-to-end w Playwright
 - Architektura testów oparta na TypeScript
-- Pozytywne i negatywne scenariusze testowe
+- Negatywne scenariusze testowe
 - Implementacja wzorca Page Object Model
 - Reużywalne przepływy (flows) i asercje
 - Testy sterowane danymi (Data-driven tests)
