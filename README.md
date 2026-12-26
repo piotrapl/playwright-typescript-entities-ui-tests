@@ -1,4 +1,4 @@
-# Playwright + TypeScript UI Tests — searching a business entity by REGON/NIP/KRS number
+# Testy UI Playwright + TypeScript — wyszukiwanie podmiotu gospodarczego po numerze REGON/NIP/KRS
 
 ## Krótki opis projektu (PL)
 
@@ -13,96 +13,110 @@ Zakres projektu obejmuje:
 - dane testowe oddzielone od logiki testów,
 - nowoczesny stack QA Automation: Playwright + TypeScript.
 
-Projekt został przygotowany jako portfolio QA Automation Engineer.
-
 ---
 
-# Playwright TypeScript Entities UI Tests
+# Testy UI podmiotów gospodarczych w Playwright i TypeScript
 
-UI automated tests for the Polish REGON business entity search engine built with:
+Automatyczne testy UI dla polskiej wyszukiwarki podmiotów gospodarczych REGON zbudowane z użyciem:
 
 - Playwright
 - TypeScript
 - Page Object Model (POM)
 
-The project focuses on validating business entity searches using REGON numbers through the web interface.
+Projekt koncentruje się na walidacji wyszukiwania podmiotów gospodarczych za pomocą numerów REGON poprzez interfejs webowy.
 
 ---
 
-## Tested Application
+## Testowana aplikacja
 
-Public REGON search engine:
+Publiczna wyszukiwarka REGON:
 
-[REGON Search Engine](https://wyszukiwarkaregon.stat.gov.pl/appBIR/index.aspx?utm_source=chatgpt.com)
+[Wyszukiwarka REGON](https://wyszukiwarkaregon.stat.gov.pl/appBIR/index.aspx)
+
+---
+
+# Główne funkcje
+
+- Testy UI end-to-end w Playwright
+- Architektura testów oparta na TypeScript
+- Pozytywne i negatywne scenariusze testowe
+- Implementacja wzorca Page Object Model
+- Reużywalne przepływy (flows) i asercje
+- Testy sterowane danymi (Data-driven tests)
+- Raportowanie HTML
+- Gotowość do integracji z CI w GitHub Actions
 
 ---
 
-# Main Features
+# Przegląd architektury
 
-- UI end-to-end testing with Playwright
-- TypeScript-based test architecture
-- Positive and negative test scenarios
-- Page Object Model implementation
-- Reusable flows and assertions
-- Data-driven tests
-- HTML reporting
-- GitHub Actions CI ready
+Projekt wykorzystuje architekturę warstwową:
 
----
-# Architecture Overview
+### Warstwa | Odpowiedzialność
+- **Tests** - Definiowanie scenariuszy biznesowych
+- **Flows** - Wykonywanie reużywalnych akcji biznesowych
+- **Assertions** - Walidacja oczekiwanego zachowania
+- **Pages** - Logika interakcji z interfejsem UI
+- **Data** - Zbiory danych testowych
+- **Fixtures** - Wstrzykiwanie zależności (Dependency injection)
 
-The project uses layered architecture:
+# Przykładowy scenariusz
 
-### Layer	Responsibility
-Tests  -  Define business scenarios
-Flows  -  Execute reusable business actions
-Assertions  -  Validate expected behavior
-Pages  -  UI interaction logic
-Data  -  Test datasets
-Fixtures  -  Dependency injection
+### Przepływ negatywnego wyszukiwania REGON:
 
-# Example Scenario
+1. Otwórz stronę internetową REGON
+2. Wprowadź nieprawidłowy numer REGON
+3. Kliknij przycisk wyszukiwania
+4. Zweryfikuj komunikat błędu w UI:
+   np. "REGON ma 9 lub 14 znaków", "Nie znaleziono podmiotu"
 
-### Negative REGON search flow:
+## Technologie
+| Technologia | Przeznaczenie |
+| :--- | :--- |
+| Playwright | Automatyzacja UI |
+| TypeScript | Silne typowanie |
+| Node.js | Środowisko uruchomieniowe |
+| HTML Reporter | Raportowanie testów |
+| GitHub Actions | CI/CD |
 
-Open REGON website
-Enter invalid REGON number
-Click search button
-Verify UI error message:
-Nie znaleziono podmiotu
-
-## Technologies
-Technology	Purpose
-Playwright	UI automation
-TypeScript	Strong typing
-Node.js	Runtime
-HTML Reporter	Test reporting
-GitHub Actions	CI/CD
-
-## Installation
-Clone repository
+## Instalacja
+Sklonuj repozytorium:
+```bash
 git clone https://github.com/piotrapl/playwright-typescript-entities-ui-tests.git
-Install dependencies
+```
+Zainstaluj zależności:
+```bash
 npm install
-Install Playwright browsers
+```
+Zainstaluj przeglądarki Playwright:
+```bash
 npx playwright install
+```
 
-## How to run Tests
-- Run all tests
+## Jak uruchomić testy
+- Uruchom wszystkie testy:
+```bash
 npx playwright test
-- Run negative tests
+```
+- Uruchom testy negatywne:
+```bash
 npx playwright test tests/negative
-
-- Run specific file
+```
+- Uruchom konkretny plik:
+```bash
 npx playwright test tests/negative/regon.negative.spec.ts
-HTML Report
+```
 
-## Generate and open Playwright HTML report:
+## Raport HTML
 
+Wygeneruj i otwórz raport HTML z Playwright:
+
+```bash
 npx playwright show-report
+```
 
-## Example Code
-### Example Test
+## Przykładowy kod testu
+```typescript
 test(`REGON negative search`, async ({ negativeFlow }) => {
   const result = await negativeFlow.searchInvalid(
     'regon',
@@ -111,38 +125,31 @@ test(`REGON negative search`, async ({ negativeFlow }) => {
 
   await result.assert();
 });
+```
 
-## Key Playwright Concepts Used
+## Wykorzystane kluczowe koncepcje Playwright
 
 ### Page Object Model (POM)
-UI locators and actions are separated from test logic.
+Lokatory i akcje UI są oddzielone od logiki testów.
 
-### Fixtures as Dependency Injection
-Reusable objects are injected into tests.
+### Fixtures jako Dependency Injection
+Reużywalne obiekty są wstrzykiwane bezpośrednio do testów.
 
-### Async/Await Synchronization
-Modern asynchronous handling with Playwright.
+### Synchronizacja Async/Await
+Nowoczesna obsługa operacji asynchronicznych w Playwright.
 
-### Data-Driven Testing
-Multiple datasets executed in loops.
+### Testy sterowane danymi (Data-Driven Testing)
+Wiele zestawów danych wykonywanych w pętlach.
 
 ### Locator API
-Reliable and readable UI element handling.
+Niezawodna i czytelna obsługa elementów interfejsu UI.
 
 ### CI/CD
-The project is prepared for GitHub Actions pipelines.
+Projekt jest przygotowany pod pipeline'y GitHub Actions.
 
-## Typical CI steps:
+### To repozytorium demonstruje:
 
--  checkout repository,
--  install dependencies,
--  install browsers,
--  run tests,
--  generate HTML reports.
-
-## This repository demonstrates:
-
--  scalable Playwright architecture,
--  modern TypeScript practices,
--  maintainable automated UI testing,
--  separation of concerns in test automation.
+- skalowalną architekturę Playwright,
+- nowoczesne praktyki TypeScript,
+- łatwe w utrzymaniu automatyczne testy UI,
+- separację odpowiedzialności (separation of concerns) w automatyzacji testów.
