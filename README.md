@@ -24,7 +24,7 @@ Automatyczne testy UI dla polskiej wyszukiwarki podmiotów gospodarczych REGON z
 - Page Object Model (POM)
 
 Projekt początkowo koncentrował się na walidacji wyszukiwania podmiotów gospodarczych za pomocą numerów REGON poprzez interfejs webowy.
-Z czasen dodano przypadki testowe dla wyszukiwania po NIP oraz dla wyszukiwania po KRS.
+Z czasem dodano przypadki testowe dla wyszukiwania po NIP oraz dla wyszukiwania po KRS.
 
 ---
 
