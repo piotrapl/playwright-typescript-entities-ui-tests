@@ -102,7 +102,7 @@ npx playwright test
 ```bash
 npx playwright test tests/negative
 ```
-- Uruchom konkretny plik:
+- Uruchom konkretny plik, np.:
 ```bash
 npx playwright test tests/negative/regon.negative.spec.ts
 ```
