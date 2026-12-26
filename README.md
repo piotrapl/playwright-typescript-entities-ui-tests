@@ -35,7 +35,7 @@ Publiczna wyszukiwarka REGON:
 
 ---
 
-# Główne funkcje
+# Najważniejsze fakty
 
 - Testy UI end-to-end w Playwright
 - Architektura testów oparta na TypeScript
